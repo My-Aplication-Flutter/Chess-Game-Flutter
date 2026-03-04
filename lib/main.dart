@@ -35,7 +35,12 @@ class _ChessScreenState extends State<ChessScreen> {
   void initState() {
     super.initState();
     controller = GameController();
-    controller.loadGame();
+    _initGame();
+  }
+
+  Future<void> _initGame() async {
+    await controller.loadGame();
+    setState(() {});
   }
 
   @override
@@ -43,6 +48,40 @@ class _ChessScreenState extends State<ChessScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(controller.gameStatus),
+        actions: [
+          PopupMenuButton<String>(
+            icon: const Icon(Icons.menu),
+            onSelected: (value) async {
+              if (value == "resume") {
+                bool loaded = await controller.loadGame();
+                if (loaded) {
+                  setState(() {});
+                } else {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text("Aucune partie sauvegardée"),
+                    ),
+                  );
+                }
+              }
+
+              if (value == "new") {
+                await controller.newGame();
+                setState(() {});
+              }
+            },
+            itemBuilder: (context) => const [
+              PopupMenuItem(
+                value: "resume",
+                child: Text("Reprendre partie"),
+              ),
+              PopupMenuItem(
+                value: "new",
+                child: Text("Nouvelle partie"),
+              ),
+            ],
+          )
+        ],
       ),
       body: AspectRatio(
         aspectRatio: 1,

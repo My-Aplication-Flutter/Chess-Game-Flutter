@@ -369,11 +369,26 @@ class GameController {
     await GameStorage.saveGame(fen, moveHistory);
   }
 
-  Future<void> loadGame() async {
+  Future<bool> loadGame() async {
     String? fen = await GameStorage.loadFEN();
     if (fen != null) {
       FEN.load(fen, board);
       moveHistory = await GameStorage.loadHistory();
+      whiteTurn = fen.split(" ")[1] == "w";
+      gameStatus = whiteTurn ? "Tour des Blancs" : "Tour des Noirs";
+      return true;
     }
+    return false;
+  }
+
+  Future<void> newGame() async {
+    board = Board(); // Nouveau plateau
+    whiteTurn = true; // Blanc commence
+    isGameOver = false;
+    gameStatus = "Tour des Blancs";
+    moveHistory.clear(); // Vide historique
+
+    // Supprimer sauvegarde existante
+    await GameStorage.clearGame();
   }
 }

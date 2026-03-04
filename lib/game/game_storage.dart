@@ -25,4 +25,10 @@ class GameStorage {
     await prefs.remove(_fenKey);
     await prefs.remove(_historyKey);
   }
+
+  static Future<void> clearGame() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove("fen");
+    await prefs.remove("history");
+  }
 }
