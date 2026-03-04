@@ -7,13 +7,11 @@ import 'game_controller.dart';
 class ChessAI {
   int maxDepth = 3;
 
-  final controller = GameController();
-
   Move? findBestMove(Board board, bool whiteToMove) {
     int bestScore = whiteToMove ? -999999 : 999999;
     Move? bestMove;
 
-    List<Move> moves = controller.generateLegalMoves(whiteToMove);
+    List<Move> moves = generateMoves(board, whiteToMove);
 
     for (var move in moves) {
       Board newBoard = cloneBoard(board);
