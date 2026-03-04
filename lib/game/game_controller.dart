@@ -37,17 +37,21 @@ class GameController {
     if (isCheckmate(!whiteTurn)) {
       isGameOver = true;
       gameStatus = whiteTurn ? "Blanc gagne !" : "Noir gagne !";
+      saveGame(); // 🔹 Sauvegarde fin de partie
       return;
     }
 
     if (isStalemate(!whiteTurn)) {
       isGameOver = true;
       gameStatus = "Pat !";
+      saveGame(); // 🔹 Sauvegarde fin de partie
       return;
     }
 
     whiteTurn = !whiteTurn;
     gameStatus = whiteTurn ? "Tour des Blancs" : "Tour des Noirs";
+
+    saveGame(); // 🔹 Sauvegarde automatique après chaque coup
   }
 
   void playAIMove() {
@@ -56,6 +60,8 @@ class GameController {
       makeMove(bestMove);
       whiteTurn = true;
       gameStatus = "Tour des Blancs";
+
+      saveGame(); // 🔹 Important
     }
   }
 

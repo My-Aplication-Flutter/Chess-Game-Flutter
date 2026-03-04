@@ -28,8 +28,15 @@ class ChessScreen extends StatefulWidget {
 }
 
 class _ChessScreenState extends State<ChessScreen> {
-  final controller = GameController();
+  late GameController controller;
   int? selected;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = GameController();
+    controller.loadGame();
+  }
 
   @override
   Widget build(BuildContext context) {
