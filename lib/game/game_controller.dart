@@ -32,7 +32,7 @@ class GameController {
     final move = createMove(from, to);
     if (move == null) return;
 
-    // makeMove(move);
+    makeMove(move);
 
     if (isCheckmate(!whiteTurn)) {
       isGameOver = true;
@@ -53,7 +53,7 @@ class GameController {
   void playAIMove() {
     final bestMove = ai.findBestMove(board, false);
     if (bestMove != null) {
-      // makeMove(bestMove);
+      makeMove(bestMove);
       whiteTurn = true;
       gameStatus = "Tour des Blancs";
     }
